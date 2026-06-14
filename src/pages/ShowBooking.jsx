@@ -104,29 +104,77 @@ const handleUndo = () => {
             <th>Actions</th>
           </tr>
         </thead>
-        <tbody>
-          {bookings.length > 0 ? (
-            bookings.map((booking, index) => (
-              <tr key={index}>
-                <td>{booking.name}</td>
-                <td>{booking.event}</td>
-                <td>{formatTime(booking.time)}</td>
-                <td>{booking.phone}</td>
-                <td>
-                  <div className="action-buttons">
-                    <button className="btn-update" onClick={() => openModal(booking)}>Update</button>
-                    <button className="btn-delete" onClick={() => handleDelete(booking._id)}>Delete</button>
-                  </div>
-                </td>
-              </tr>
-            ))
-          ) : (
-            <tr>
-              <td colSpan="5">No bookings found</td>
-            </tr>
-          )}
-        </tbody>
+       <tbody className="desktop-table">
+  {bookings.length > 0 ? (
+    bookings.map((booking, index) => (
+      <tr key={index}>
+        <td>{booking.name}</td>
+        <td>{booking.event}</td>
+        <td>{formatTime(booking.time)}</td>
+        <td>{booking.phone}</td>
+        <td>
+          <div className="action-buttons">
+            <button
+              className="btn-update"
+              onClick={() => openModal(booking)}
+            >
+              Update
+            </button>
+            <button
+              className="btn-delete"
+              onClick={() => handleDelete(booking._id)}
+            >
+              Delete
+            </button>
+          </div>
+        </td>
+      </tr>
+    ))
+  ) : (
+    <tr>
+      <td colSpan="5">No bookings found</td>
+    </tr>
+  )}
+</tbody>
       </table>
+
+      <div className="mobile-cards">
+  {bookings.map((booking) => (
+    <div className="booking-card" key={booking._id}>
+      <div className="card-row">
+        <strong>Name:</strong> {booking.name}
+      </div>
+
+      <div className="card-row">
+        <strong>Event:</strong> {booking.event}
+      </div>
+
+      <div className="card-row">
+        <strong>Date:</strong> {formatTime(booking.time)}
+      </div>
+
+      <div className="card-row">
+        <strong>Phone:</strong> {booking.phone}
+      </div>
+
+      <div className="card-buttons">
+        <button
+          className="btn-update"
+          onClick={() => openModal(booking)}
+        >
+          Update
+        </button>
+
+        <button
+          className="btn-delete"
+          onClick={() => handleDelete(booking._id)}
+        >
+          Delete
+        </button>
+      </div>
+    </div>
+  ))}
+</div>
 
       {showModal && (
         <div className="modal-overlay">
@@ -165,15 +213,15 @@ const handleUndo = () => {
                 <button type="button" className="btn-delete" onClick={closeModal}>Cancel</button>
               </div>
             </form>
-            {showUndo && (
-  <div className="undo-toast">
-    Booking deleted.
-    <button onClick={handleUndo}>Undo</button>
-  </div>
-)}
           </div>
         </div>
       )}
+      {showUndo && (
+  <div className="undo-toast">
+    Booking deleted!! undo the change?
+    <button onClick={handleUndo}>Undo</button>
+  </div>
+)}
     </div>
   );
 };

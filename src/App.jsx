@@ -3,6 +3,7 @@ import AddBooking from "./pages/AddBooking";
 import ShowBooking from "./pages/ShowBooking";
 import Navbar from "./components/Navbar";
 
+
 function App() {
   return (
     <BrowserRouter>

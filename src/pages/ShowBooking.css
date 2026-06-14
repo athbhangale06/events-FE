@@ -134,22 +134,78 @@ body {
   }
   .undo-toast {
   position: fixed;
-  bottom: 20px;
+  top: 20px;
   right: 20px;
-  background: #333;
-  color: white;
+  background: #fdfafa;
+  color: rgb(1, 1, 1);
   padding: 12px 20px;
   border-radius: 8px;
   display: flex;
   gap: 10px;
   align-items: center;
+  box-shadow: #333 0px 4px 12px;
 }
 
 .undo-toast button {
-  background: #ff9800;
+  background: #007bff;
   border: none;
   color: white;
   padding: 5px 10px;
   cursor: pointer;
   border-radius: 4px;
+}
+
+.mobile-cards {
+  display: none;
+}
+
+.booking-card {
+  background: white;
+  border-radius: 10px;
+  padding: 15px;
+  margin-bottom: 15px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.card-row {
+  margin-bottom: 10px;
+  word-break: break-word;
+}
+
+.card-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.card-buttons button {
+  flex: 1;
+}
+
+@media (max-width: 768px) {
+
+  table {
+    display: none;
+  }
+
+  .mobile-cards {
+    display: block;
+  }
+
+  .records-container {
+    margin: 10px;
+    padding: 15px;
+  }
+
+  .modal {
+    width: 90%;
+    padding: 20px;
+  }
+
+  .undo-toast {
+    left: 10px;
+    right: 10px;
+    top: auto;
+    bottom: 20px;
+  }
 }
